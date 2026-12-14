@@ -6,9 +6,8 @@ NANDA, Mozilla, AWS, UT Austin School of Computing, AI Commons)
 **Prize:** $5,000 first, $3,000 second, $2,000 third, plus Otari credits
 **Category:** Agentify a website
 
-> Before submitting: replace every `TODO` (live URL, repository URL, video URL,
-> screenshot files) and confirm the site is reachable from a browser that has never seen
-> it.
+> Before submitting: the live site, repository and network URLs below are real. Still to
+> replace: the demo video URL (the entrant records it) and the screenshot files.
 
 ## Project name
 
@@ -102,22 +101,34 @@ Otari as the default LLM router (BYOK).
 
 ## Try it out
 
-1. Open the live site: `TODO: https://…`
+1. Open the live site: <https://changjinj53-web.github.io/second-rise/>
 2. In **Ask the board**, open **⚙ AI model settings**, paste your own Otari (or other
    provider) key and select **Save and start**.
 3. Ask: *"What is left tonight that is gluten-free and can be collected before 7pm?"*
 4. Ask: *"Claim one of those for Sam Lee, household."* Confirm in the dialog.
 5. Ask: *"Cancel claim SR-1042."* Confirm, and watch the box return to the board.
-6. Optional: run `check_partner.mjs` against `…/second_rise` to see what another agentic
+6. Optional: run `check_partner.mjs` against
+   `https://changjinj53-web.github.io/second-rise/second_rise` to see what another agentic
    website gets when it calls this network.
 
 ## Links
 
-- Live site: `TODO`
-- Code repository (MIT): `TODO`
+- Live site: <https://changjinj53-web.github.io/second-rise/>
+- Code repository (MIT): <https://github.com/changjinj53-web/second-rise>
 - Demo video (under two minutes, public on YouTube, the entrant explaining): `TODO`
 - Screenshots: `TODO: board, claim confirmation dialog, claim ticket with code, bridge check`
-- Network URL: `TODO: https://<host>/second_rise`
+- Network URL: <https://changjinj53-web.github.io/second-rise/second_rise>
+
+## Hosting check (run against the live site)
+
+```shell
+node check_partner.mjs https://changjinj53-web.github.io/second-rise/second_rise
+```
+
+Result: `OK: https://changjinj53-web.github.io/second-rise/second_rise can be called from
+other sites.` The manifest, the network file, `links.json`, the bridge page and its
+manifest and action module all answered 200 with `Access-Control-Allow-Origin: *`, the
+bridge page sends no `X-Frame-Options`, and the network passes the runtime's validation.
 
 ## Submission checklist against the rules
 

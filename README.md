@@ -10,9 +10,11 @@ page's own operations to the agent as tools, and shares a read-only board with o
 agentic websites through its action bridge. Nothing about the network is hidden in a
 server.
 
+- **Live site:** <https://changjinj53-web.github.io/second-rise/>
+- **Code repository:** <https://github.com/changjinj53-web/second-rise> (MIT)
 - **Network name:** `second_rise`
 - **Front agent:** `rescue_host`
-- **Network URL (once hosted):** `https://<your site>/second_rise`
+- **Network URL:** <https://changjinj53-web.github.io/second-rise/second_rise>
 - **Page actions:** `get_rescue_board` (read), `claim_boxes` (irreversible),
   `cancel_claim` (irreversible)
 - **Shared with other agent sites:** `get_rescue_board`, through
@@ -106,6 +108,15 @@ visible here, and such a claim is cancelled at the shop.
 - **The LLM router must allow CORS.** Hosted Otari and OpenRouter do.
 
 ## Hosting
+
+It is live on GitHub Pages today: `main`, `/` (root), served from
+<https://changjinj53-web.github.io/second-rise/>. GitHub Pages sends
+`Access-Control-Allow-Origin: *` on these files by itself, so the manifests, the network
+file, `links.json` and the bridge are readable from other sites without the `_headers`
+file; `_headers` is kept for hosts that need it. Checked on the live site with
+`check_partner.mjs https://changjinj53-web.github.io/second-rise/second_rise`: every file
+answered 200 with `Access-Control-Allow-Origin: *`, the bridge page loads in a frame, and
+the network passes the runtime's validation.
 
 Any static host. Send `Access-Control-Allow-Origin: *` on `agent-manifest.json`,
 `second_rise.network.json`, `links.json`, `agent-mcp.json` and the two `.well-known` files,
