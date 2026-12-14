@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "second_rise",
+      "front_man": "rescue_host",
+      "aliases": [
+        "second_rise",
+        "rescue_host"
+      ],
+      "url": "second_rise"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

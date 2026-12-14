@@ -1,0 +1,80 @@
+{
+  "brand": "Second Rise Assistant",
+  "networks": [
+    {
+      "name": "second_rise",
+      "front_man": "rescue_host",
+      "hocon": "./second_rise.network.json",
+      "description": "Ask what is left on tonight's rescue board in Riverbend, check allergens and pickup windows, claim boxes, or cancel a claim made in this tab.",
+      "tags": [
+        "agentified-website",
+        "food-rescue",
+        "community"
+      ],
+      "sample_queries": [
+        "What is left tonight that is gluten-free and can be collected before 7pm?",
+        "Is there anything with no milk that would feed eight people?",
+        "Claim two sourdough boxes for the Riverside community kitchen at 6.",
+        "Cancel claim SR-1042.",
+        "Can you deliver a box to my flat, or keep one for tomorrow?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. The network calls no partner site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "second_rise",
+    "front_man": "rescue_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1F6B4A"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "second_rise",
+        "front_man": "rescue_host",
+        "aliases": [
+          "second_rise",
+          "rescue_host"
+        ],
+        "url": "second_rise"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_rescue_board",
+      "claim_boxes",
+      "cancel_claim"
+    ]
+  }
+}

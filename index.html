@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Rise — Riverbend's end-of-day food rescue</title>
+<meta name="description" content="Tonight's surplus boxes from three Riverbend shops, free to claim and collect. An open agentic website: ask its assistant, or let another agent ask for you.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#board-section">Skip to tonight's board</a>
+
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="wordmark" href="./" aria-label="Second Rise home">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="mark">
+        <path d="M10 34c0-9 6-16 14-16s14 7 14 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M17 34c0-6 3-10 7-10s7 4 7 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/>
+        <path d="M6 34h36" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 18V9m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span>Second Rise</span>
+    </a>
+    <p class="masthead-note">Riverbend · free food, no catch</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="eyebrow">Tonight's rescue board</p>
+    <h1>Good bread, ripe vegetables,<br>and a second chance.</h1>
+    <p class="dek">Three Riverbend shops put what they could not sell tonight on this board. Claim a box, collect it inside its window, pay nothing.</p>
+    <p class="clock-line"><span id="board-clock" class="clock">Loading tonight's date…</span></p>
+  </section>
+
+  <section id="board-section" class="wrap board-section" aria-labelledby="board-heading">
+    <div class="section-head">
+      <h2 id="board-heading">Boxes on the board</h2>
+      <p class="section-note">First come, first served. A claim holds the boxes for tonight's window only.</p>
+    </div>
+    <div id="board" class="board" aria-live="polite">
+      <noscript><p>The board needs JavaScript. The shops' phone numbers are below.</p></noscript>
+    </div>
+  </section>
+
+  <section class="wrap claim-section" aria-labelledby="claim-heading">
+    <div class="claim-ticket">
+      <div class="ticket-body">
+        <h2 id="claim-heading">Claim a box</h2>
+        <p class="ticket-note">Your name goes on the box and you get a code to give at the shop. No payment, no sign-up.</p>
+        <form id="claim-form" class="claim-form" novalidate>
+          <div class="field">
+            <label for="claim-box">Box</label>
+            <select id="claim-box" name="box"></select>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="claim-quantity">How many</label>
+              <input id="claim-quantity" name="quantity" type="number" inputmode="numeric" min="1" max="10" value="1">
+            </div>
+            <div class="field">
+              <label for="claim-recipient">For a</label>
+              <select id="claim-recipient" name="recipient">
+                <option value="household">Household</option>
+                <option value="community kitchen">Community kitchen</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="claim-name">Name the boxes are held under</label>
+            <input id="claim-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="Sam Lee, or Riverside kitchen">
+          </div>
+          <p id="claim-error" class="claim-error" role="alert" hidden></p>
+          <button id="claim-submit" class="claim-submit" type="submit">Claim these boxes</button>
+          <p id="claim-status" class="claim-status" role="status"></p>
+        </form>
+      </div>
+      <aside class="ticket-stub">
+        <h3>Your claim tonight</h3>
+        <div id="your-claim" tabindex="-1" hidden>
+          <p class="code-label">Claim code</p>
+          <p id="claim-code" class="claim-code">—</p>
+          <p id="claim-summary" class="claim-summary"></p>
+          <p id="claim-window" class="claim-window"></p>
+          <button id="cancel-claim" class="cancel-claim" type="button">Cancel this claim</button>
+        </div>
+        <p id="stub-empty" class="stub-empty">Nothing claimed yet. Boxes appear here once you claim one.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="wrap steps-section" aria-labelledby="steps-heading">
+    <h2 id="steps-heading">How it works</h2>
+    <ol id="how-it-works" class="steps"></ol>
+  </section>
+
+  <section class="wrap rules-section" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">The rules, plainly</h2>
+    <ul id="policies" class="policies"></ul>
+  </section>
+
+  <section id="assistant" class="wrap assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the board</h2>
+    <p>Tell the assistant what you need — "something gluten-free I can collect before seven", or "claim two sourdough boxes for the Riverside kitchen" — and it reads tonight's board with you. It claims nothing until you confirm.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p id="contact" class="contact">The Old Dairy, 2 Quay Street, Riverbend.</p>
+    <p class="colophon">An open agentic website: its agent network is a JSON file anyone can read, and it runs in your browser on your own model key.</p>
+  </div>
+</footer>
+</body>
+</html>
