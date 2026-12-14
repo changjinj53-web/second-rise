@@ -113,7 +113,10 @@ It is live on GitHub Pages today: `main`, `/` (root), served from
 <https://changjinj53-web.github.io/second-rise/>. GitHub Pages sends
 `Access-Control-Allow-Origin: *` on these files by itself, so the manifests, the network
 file, `links.json` and the bridge are readable from other sites without the `_headers`
-file; `_headers` is kept for hosts that need it. Checked on the live site with
+file; `_headers` is kept for hosts that need it. The repository carries an empty `.nojekyll`
+because Pages otherwise runs Jekyll, which drops `.well-known/` (and `_headers`); with it the
+files are published as they are and `/.well-known/nsdeploy.json` answers 200. Checked on the
+live site with
 `check_partner.mjs https://changjinj53-web.github.io/second-rise/second_rise`: every file
 answered 200 with `Access-Control-Allow-Origin: *`, the bridge page loads in a frame, and
 the network passes the runtime's validation.
